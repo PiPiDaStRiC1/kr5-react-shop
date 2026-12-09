@@ -7,13 +7,16 @@ import './responsive.css';
 import './App.css';
 import App from './App.jsx';
 import { ShopProvider } from './context/ShopContext.jsx';
+import { ThemeProvider } from './context/ThemeProvider.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <ShopProvider>
-        <App />
-      </ShopProvider>
+      <ThemeProvider>
+        <ShopProvider>
+          <App />
+        </ShopProvider>
+      </ThemeProvider>
     </BrowserRouter>
   </StrictMode>,
 );

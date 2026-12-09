@@ -8,6 +8,8 @@ import HomePage from './pages/HomePage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import OrderPage from './pages/OrderPage.jsx';
 import ProductPage from './pages/ProductPage.jsx';
+import RecentlyViewedPage from './pages/RecentlyViewedPage.jsx';
+import WishlistPage from './pages/WishlistPage.jsx';
 
 function App() {
   return (
@@ -19,6 +21,8 @@ function App() {
           <Route path="/catalog" element={<CatalogPage />} />
           <Route path="/catalog/:productId" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/recently-viewed" element={<RecentlyViewedPage />} />
           <Route path="/order" element={<OrderPage />} />
           <Route path="/contacts" element={<ContactsPage />} />
           <Route path="*" element={<NotFoundPage />} />

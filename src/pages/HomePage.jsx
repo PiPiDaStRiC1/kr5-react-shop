@@ -11,7 +11,7 @@ const initialFeaturedRequest = { error: '', key: -1, products: [], status: 'load
 function FeaturedProducts() {
   const [reloadKey, setReloadKey] = useState(0);
   const [requestState, setRequestState] = useState(initialFeaturedRequest);
-  const { addItem } = useShop();
+  const { addItem, wishlistIds, toggleWishlist } = useShop();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -77,6 +77,8 @@ function FeaturedProducts() {
               key={product.id}
               product={product}
               onAdd={addItem}
+              onToggleWishlist={toggleWishlist}
+              isWishlisted={wishlistIds.includes(product.id)}
               variant="featured"
             />
           ))}

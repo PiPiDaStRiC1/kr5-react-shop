@@ -12,13 +12,14 @@ function ProductPage() {
     productId: '',
     status: 'loading',
   });
-  const { addItem } = useShop();
+  const { addItem, rememberViewed, wishlistIds, toggleWishlist } = useShop();
 
   useEffect(() => {
     const controller = new AbortController();
 
     getProductById(productId, { signal: controller.signal })
       .then((loadedProduct) => {
+        if (loadedProduct) rememberViewed(productId);
         setRequestState({
           error: '',
           product: loadedProduct,
@@ -38,7 +39,7 @@ function ProductPage() {
       });
 
     return () => controller.abort();
-  }, [productId]);
+  }, [productId, rememberViewed]);
 
   const isCurrentRequest = requestState.productId === productId;
   const product = isCurrentRequest ? requestState.product : null;
@@ -96,6 +97,14 @@ function ProductPage() {
           <div className="product-detail__actions">
             <button className="button button--primary" type="button" onClick={() => addItem(product.id)}>
               В корзину
+            </button>
+            <button
+              className={`button button--secondary wishlist-action${wishlistIds.includes(product.id) ? ' wishlist-action--active' : ''}`}
+              type="button"
+              aria-pressed={wishlistIds.includes(product.id)}
+              onClick={() => toggleWishlist(product.id)}
+            >
+              {wishlistIds.includes(product.id) ? '♥ В избранном' : '♡ В избранное'}
             </button>
             <Link className="button button--secondary" to="/catalog">
               Вернуться в каталог

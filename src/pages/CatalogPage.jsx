@@ -12,6 +12,7 @@ const categories = [
   { id: 'home', label: 'Для дома' },
 ];
 const emptyProducts = [];
+const PRODUCTS_PER_PAGE = 5;
 
 const initialFilters = {
   searchQuery: '',
@@ -30,8 +31,9 @@ const initialRequestState = {
 
 function CatalogPage() {
   const [filters, setFilters] = useState(initialFilters);
+  const [currentPage, setCurrentPage] = useState(1);
   const [reloadKey, setReloadKey] = useState(0);
-  const { addItem } = useShop();
+  const { addItem, wishlistIds, toggleWishlist } = useShop();
   const [requestState, setRequestState] = useState(initialRequestState);
 
   useEffect(() => {
@@ -68,9 +70,21 @@ function CatalogPage() {
     () => getVisibleProducts(products, filters),
     [filters, products],
   );
+  const pageCount = Math.max(1, Math.ceil(visibleProducts.length / PRODUCTS_PER_PAGE));
+  const page = Math.min(currentPage, pageCount);
+  const pageProducts = visibleProducts.slice(
+    (page - 1) * PRODUCTS_PER_PAGE,
+    page * PRODUCTS_PER_PAGE,
+  );
 
   function handleFilterChange(name, value) {
     setFilters((currentFilters) => ({ ...currentFilters, [name]: value }));
+    setCurrentPage(1);
+  }
+
+  function resetFilters() {
+    setFilters(initialFilters);
+    setCurrentPage(1);
   }
 
   return (
@@ -92,7 +106,7 @@ function CatalogPage() {
           filters={filters}
           categories={categories}
           onFilterChange={handleFilterChange}
-          onReset={() => setFilters(initialFilters)}
+          onReset={resetFilters}
         />
         <section className="catalog-products" aria-labelledby="catalog-results-title">
           <div className="section__heading">
@@ -118,10 +132,50 @@ function CatalogPage() {
           )}
           {!isLoading && !error && (
             <ProductList
-              products={visibleProducts}
+              key={page}
+              products={pageProducts}
               onAdd={addItem}
-              onReset={() => setFilters(initialFilters)}
+              onReset={resetFilters}
+              wishlistIds={wishlistIds}
+              onToggleWishlist={toggleWishlist}
             />
+          )}
+          {!isLoading && !error && pageCount > 1 && (
+            <nav className="catalog-pagination" aria-label="Страницы каталога">
+              <button
+                className="button button--secondary"
+                type="button"
+                onClick={() => setCurrentPage((current) => Math.max(1, current - 1))}
+                disabled={page === 1}
+                aria-label="Предыдущая страница"
+              >
+                ←
+              </button>
+              {Array.from({ length: pageCount }, (_, index) => index + 1).map((pageNumber) => (
+                <button
+                  className={`button catalog-pagination__page${pageNumber === page ? ' catalog-pagination__page--active' : ''}`}
+                  key={pageNumber}
+                  type="button"
+                  onClick={() => setCurrentPage(pageNumber)}
+                  aria-current={pageNumber === page ? 'page' : undefined}
+                  aria-label={`Страница ${pageNumber}`}
+                >
+                  {pageNumber}
+                </button>
+              ))}
+              <button
+                className="button button--secondary"
+                type="button"
+                onClick={() => setCurrentPage((current) => Math.min(pageCount, current + 1))}
+                disabled={page === pageCount}
+                aria-label="Следующая страница"
+              >
+                →
+              </button>
+              <span className="catalog-pagination__status">
+                Страница {page} из {pageCount}
+              </span>
+            </nav>
           )}
         </section>
       </section>

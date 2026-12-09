@@ -1,7 +1,7 @@
 :root {
   font-family: Arial, sans-serif;
-  color: #172033;
-  background: #fbfcff;
+  color: var(--color-text, #172033);
+  background: var(--color-bg, #fbfcff);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -31,7 +31,7 @@ a {
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
   }
 }

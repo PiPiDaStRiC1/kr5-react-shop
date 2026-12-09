@@ -1,6 +1,12 @@
 import ProductCard from './ProductCard.jsx';
 
-function ProductList({ products, onAdd, onReset }) {
+function ProductList({
+  products,
+  onAdd,
+  onReset,
+  wishlistIds = [],
+  onToggleWishlist,
+}) {
   if (products.length === 0) {
     return (
       <div className="filter-empty" role="status">
@@ -13,9 +19,15 @@ function ProductList({ products, onAdd, onReset }) {
   }
 
   return (
-    <div className="products-grid">
+    <div className="products-grid products-grid--catalog">
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} onAdd={onAdd} />
+        <ProductCard
+          key={product.id}
+          product={product}
+          onAdd={onAdd}
+          onToggleWishlist={onToggleWishlist}
+          isWishlisted={wishlistIds.includes(product.id)}
+        />
       ))}
     </div>
   );
